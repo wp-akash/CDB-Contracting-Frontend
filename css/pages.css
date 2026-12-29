@@ -3992,9 +3992,22 @@ form.enquiry h2 {
 
 /* Services: names are longer, and small photos never fill the screen.
    The wide cover fades into the service's own photo as the frame shrinks. */
-.is-service .nv-title {
+:is(.is-service, .is-project) .nv-title {
   font-size: clamp(2.5rem, 5.4vw, 84px);
   text-wrap: balance;
+}
+/* Projects: the name on the photo is also the h1, so where the photo does not
+   shrink the h1 is kept for screen readers only */
+.is-project:not(.is-live) h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.is-project:not(.is-live) .nv-place {
+  margin-top: 0;
 }
 .is-service .nv-cover {
   display: none;
@@ -4029,6 +4042,14 @@ form.enquiry h2 {
   width: calc(100% - var(--p, 0) * 71vw);
   height: calc(100% - var(--p, 0) * (var(--nv-top) + 9vh));
   opacity: calc((var(--p, 0) - 0.45) * 3.4);
+}
+/* Reverse: on phones and with reduced motion the text comes first, then the photo */
+.is-reverse:not(.is-live) .nv-stage {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.is-reverse:not(.is-live) .nv-text {
+  padding-block: calc(var(--header-height) + clamp(36px, 6vw, 64px)) clamp(36px, 6vw, 64px);
 }
 
 /* =========================================================
@@ -4430,42 +4451,16 @@ html:not(.js) .pl-filters {
   }
 }
 
-/* FAQ: the heading sits beside the questions, turned 270 degrees.
-   Phones and tablets show it straight, above the questions. */
-.faq-tilt h1 {
-  font-size: clamp(2.3rem, 6vw, 3.4rem);
+/* FAQ: the heading sits above the questions, on the same left edge */
+.faq-page h1 {
+  font-size: clamp(2.3rem, 5vw, 70px);
   line-height: 1.12;
-}
-.faq-tilt span {
-  display: block;
+  text-align: left;
 }
 .faq-page .faq-list {
   width: 100%;
   max-width: none;
-  margin: 36px 0 0;
-}
-@media (min-width: 941px) {
-  .faq-page {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: clamp(56px, 8vw, 150px);
-    align-items: start;
-    padding-right: clamp(56px, 8vw, 150px); /* the same gap on both sides of the questions */
-  }
-  .faq-page .faq-list {
-    margin: 0;
-  }
-  .faq-tilt {
-    position: sticky;
-    top: calc(var(--header-height) + 36px);
-  }
-  .faq-tilt h1 {
-    /* reads from bottom to top; the height limit keeps it on short screens */
-    font-size: min(5vw, 78px, calc((100vh - 160px) / 7.8));
-    white-space: nowrap;
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-  }
+  margin: clamp(36px, 4vw, 56px) 0 0;
 }
 
 /* Back to top button, bottom right */

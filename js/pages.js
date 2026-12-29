@@ -395,6 +395,8 @@
   if (scene) {
     var columns = $$(".nv-gallery > div");
     var speeds = [0.1, -0.06, 0.05, -0.1];
+    /* reverse: starts small with the text beside it, then grows to fill the screen */
+    var reverse = scene.classList.contains("is-reverse");
     var wide = window.matchMedia(
       "(min-width: 941px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)",
     );
@@ -404,6 +406,7 @@
       var done = -scene.getBoundingClientRect().top / room;
       /* the photo has arrived at 80%, then rests */
       done = Math.min(1, Math.max(0, done / 0.8));
+      if (reverse) done = 1 - done;
       scene.style.setProperty("--p", done.toFixed(4));
       scene.classList.toggle("is-open", done > 0.9);
       if (!columns.length) return;
@@ -426,7 +429,10 @@
     /* reached with the keyboard before scrolling: bring the text into view */
     $(".nv-text", scene).addEventListener("focusin", function () {
       if (scene.classList.contains("is-live") && !scene.classList.contains("is-open")) {
-        window.scrollTo(0, scene.offsetTop + scene.offsetHeight - window.innerHeight);
+        window.scrollTo(
+          0,
+          reverse ? scene.offsetTop : scene.offsetTop + scene.offsetHeight - window.innerHeight,
+        );
       }
     });
     wide.addEventListener("change", setScene);

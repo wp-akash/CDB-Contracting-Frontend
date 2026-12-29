@@ -10,6 +10,7 @@ const services = [
     alt: "Modern villa with timber cladding beside a pool",
     // cover: the wide opening photo; it fades into `image` as it shrinks
     cover: ["stock/villa-pool.webp", "White modern villa with timber ceilings beside a pool"],
+    reverseHero: true, // opens with the small photo and text, then the photo grows to full screen
     title: "Villa Construction in Dubai | CDB Contracting LLC",
     description:
       "Villas and residential blocks in Dubai, built from your approved drawings, from foundation to final finish.",

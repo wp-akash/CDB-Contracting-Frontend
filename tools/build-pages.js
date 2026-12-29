@@ -1020,7 +1020,7 @@ for (const [n, s] of services.entries()) {
     description: s.description,
     noBanner: true, // the closing banner is hidden here at the client's request
     main: `
-      <section class="nv-scene is-about is-service" aria-labelledby="page-title">
+      <section class="nv-scene is-about is-service${s.reverseHero ? " is-reverse" : ""}" aria-labelledby="page-title">
         <div class="nv-stage">
           <div class="nv-photo">
             ${s.cover ? `${img(...s.cover, 'class="nv-cover" loading="lazy" fetchpriority="high"')}
@@ -1174,10 +1174,11 @@ for (const [n, p] of projects.entries()) {
     description: `${p.sample === false ? "Project" : "Sample project"}, ${p.sector.toLowerCase()}, ${p.size}. ${p.card}`,
     noBanner: true, // the closing banner is hidden here at the client's request
     main: `
-      <section class="nv-scene" aria-labelledby="page-title">
+      <section class="nv-scene is-about is-project" aria-labelledby="page-title">
         <div class="nv-stage">
           <div class="nv-photo">
             ${img(p.cover[0], p.cover[1], 'fetchpriority="high"')}
+            <p class="nv-title" aria-hidden="true">${p.name}</p>
           </div>
           <div class="nv-text wrap">
             <div>
@@ -1302,9 +1303,7 @@ add("faq.html", {
   main: `
       <section class="section is-first" aria-labelledby="page-title">
         <div class="wrap faq-page">
-          <div class="faq-tilt">
-            <h1 id="page-title"><span>Frequently Asked</span> <span>Questions</span></h1>
-          </div>
+          <h1 id="page-title">Frequently Asked Questions</h1>
           <div class="faq-list">
             ${faq.map((x, i) => qa(x, i === 0)).join("\n            ")}
           </div>
