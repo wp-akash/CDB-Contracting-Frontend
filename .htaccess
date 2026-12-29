@@ -1,0 +1,22 @@
+# Clean page addresses (/about instead of /about.html) for Apache or LiteSpeed hosts.
+# Cloudflare and Netlify do this on their own and ignore this file.
+Options -Indexes -MultiViews
+DirectorySlash Off
+RewriteEngine On
+
+# The page builder is not part of the public site
+RewriteRule ^tools(/|$) - [F,L]
+
+# Old addresses with .html move to the clean ones
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/[^\s?]+\.html[\s?]
+RewriteRule ^(.+)\.html$ /$1 [R=301,L]
+
+# /about/ moves to /about, because the pages use relative paths
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# /about shows about.html
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)$ /$1.html [L]

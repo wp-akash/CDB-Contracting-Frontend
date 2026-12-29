@@ -1,0 +1,59 @@
+# Stock photos in images/stock
+
+Free to use under the Unsplash License and the Pixabay Content License.
+
+- video/hero-site.mp4, video/hero-site-small.mp4, hero-site.jpg (Home hero, not fetched by this script): https://pixabay.com/videos/construction-site-construction-worker-42926/
+- villa-pool.webp: https://unsplash.com/photos/hHz4yrvxwlA
+- villa-timber.webp: https://unsplash.com/photos/AMSUrAVUW5I
+- villa-garden.webp: https://unsplash.com/photos/y3_AHHrxUBY
+- villa-terrace.webp: https://unsplash.com/photos/Id7u0EkTjBE
+- villa-courtyard.webp: https://unsplash.com/photos/ylyn5r4vxcA
+- villa-two-floor.webp: https://unsplash.com/photos/_TPTXZd9mOo
+- villa-entrance-path.webp: https://unsplash.com/photos/eLG6MsOeupk
+- villa-stone-path.webp: https://unsplash.com/photos/BWwOd21Y6mk
+- driveway-pavers.webp: https://unsplash.com/photos/EwK0ffzuUCk
+- driveway-garage.webp: https://unsplash.com/photos/d8BtfkjokWc
+- driveway-gate.webp: https://unsplash.com/photos/b9rpIUNQT4I
+- dubai-business-bay.webp: https://unsplash.com/photos/cxtmm36ItkQ
+- dubai-skyline.webp: https://unsplash.com/photos/1FuwIHTJL0A
+- dubai-crane-burj.webp: https://unsplash.com/photos/O8IjeygwJlc
+- dubai-crane-towers.webp: https://unsplash.com/photos/zIZrsa2eYF0
+- office-towers.webp: https://unsplash.com/photos/z01PDy9SGeY
+- tower-under-construction.webp: https://unsplash.com/photos/HqPtwGDJmvU
+- apartments-balconies.webp: https://unsplash.com/photos/jruYzlGIh2E
+- street-level-units.webp: https://unsplash.com/photos/6jyE8JSjqKw
+- finished-kitchen.webp: https://unsplash.com/photos/uUNm0_e1kFo
+- excavator.webp: https://unsplash.com/photos/5KyUqQWep5g
+- concrete-pour.webp: https://unsplash.com/photos/TtX79Vkm8gs
+- rebar-fixing.webp: https://unsplash.com/photos/jYNvXKTUYvs
+- rebar-team.webp: https://unsplash.com/photos/t5j-XCZDSfw
+- concrete-frame.webp: https://unsplash.com/photos/PlBsJ5MybGc
+- steel-frame-roof.webp: https://unsplash.com/photos/LUA_8laIKCo
+- steel-frame-shed.webp: https://unsplash.com/photos/kw4rv8og5W8
+- steel-structure-site.webp: https://unsplash.com/photos/0djnSflGkow
+- warehouse-floor.webp: https://unsplash.com/photos/hnMqVv0EkRc
+- warehouse-coating.webp: https://unsplash.com/photos/lXJp_XFNJ9U
+- warehouse-hall.webp: https://unsplash.com/photos/3lkaszxWfGc
+- warehouse-team.webp: https://unsplash.com/photos/68E-dFpOF0g
+- office-corridor.webp: https://unsplash.com/photos/yWwob8kwOCk
+- office-partitions.webp: https://unsplash.com/photos/rSpMla5RItA
+- office-glass-room.webp: https://unsplash.com/photos/NAAzLhJEN8s
+- office-open-plan.webp: https://unsplash.com/photos/fftMS_6sRHo
+- office-meeting-room.webp: https://unsplash.com/photos/fxIcYymZHJg
+- shop-counter.webp: https://unsplash.com/photos/qFSjZ0CVsFI
+- shop-display.webp: https://unsplash.com/photos/8GQdhlE-aq8
+- shop-pendants.webp: https://unsplash.com/photos/gHrgeeCCkYA
+- shop-green-tiles.webp: https://unsplash.com/photos/tNgOIJ6CTjM
+- shop-timber.webp: https://unsplash.com/photos/oSH3bcLnpPU
+- plans-review.webp: https://unsplash.com/photos/3QzMBrvCeyQ
+- plans-drawing.webp: https://unsplash.com/photos/HtBlQdxfG9k
+- plans-stack.webp: https://unsplash.com/photos/fNxmdlYHRm8
+- paving-blocks.jpg: https://pixabay.com/photos/concrete-blocks-construction-work-6582297/
+- paving-laying.jpg: https://pixabay.com/photos/pave-composite-stones-hand-work-4212229/
+- paving-herringbone.jpg: https://pixabay.com/photos/paving-stone-paving-brick-street-2995324/
+- paving-grey-pattern.jpg: https://pixabay.com/photos/pavement-flooring-paving-stones-3341689/
+- villa-row.jpg: https://pixabay.com/photos/architecture-single-family-home-3383067/
+- site-plan-check.jpg: https://pixabay.com/photos/architect-plan-construction-3979490/
+- floor-plan.jpg: https://pixabay.com/photos/floor-plan-construction-building-1857175/
+- steel-workshop.jpg: https://pixabay.com/photos/factory-building-warehouse-industry-377580/
+- steel-roof-trusses.jpg: https://pixabay.com/photos/architecture-construction-roof-1857097/
