@@ -214,6 +214,50 @@
   window.addEventListener("hashchange", openLinked);
   openLinked();
 
+  /* ---------- Both enquiry forms are sent through EmailJS ---------- */
+  // The public key is on the EmailJS dashboard, under Account > General.
+  // Never put the private key here: visitors can read this file.
+  var EMAILJS = {
+    publicKey: "SYpn2Ei_Y52K3d8Ul",
+    serviceId: "service_m3im99q",
+    homeTemplateId: "template_qbbooxc", // "Project Enquiry Form", copy in tools/email-template.html
+    contactTemplateId: "template_8e735rq", // "Contact Us", copy in tools/email-template-contact.html
+  };
+  var fieldValue = function (form, name) {
+    return form.elements[name].value.trim();
+  };
+  // params are used in the EmailJS template as {{name}}, {{email}} and so on.
+  var sendWithEmailJS = function (form, templateId, params) {
+    // Spam traps: a hidden field, and sending within 3 seconds. Both look sent.
+    if (
+      fieldValue(form, "website") ||
+      Date.now() - Number(fieldValue(form, "started")) < 3000
+    )
+      return Promise.resolve();
+    params.submitted_at =
+      new Date().toLocaleString("en-GB", {
+        timeZone: "Asia/Dubai",
+        dateStyle: "full",
+        timeStyle: "short",
+      }) + " (Dubai time)";
+    return fetch("https://api.emailjs.com/api/v1.0/email/send", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        service_id: EMAILJS.serviceId,
+        template_id: templateId,
+        user_id: EMAILJS.publicKey,
+        template_params: params,
+      }),
+    }).then(function (res) {
+      if (res.ok) return;
+      return res.text().then(function (text) {
+        console.error("EmailJS " + res.status + ": " + text);
+        throw new Error(text);
+      });
+    });
+  };
+
   /* ---------- Home: the original enquiry form ---------- */
   var homeForm = $("#enquiry");
   if (homeForm && homeForm.elements.subject) {
@@ -244,31 +288,25 @@
         submitBtn.disabled = true;
         submitBtn.textContent = "Sending…";
         setStatus("Sending your enquiry…");
-        fetch(form.action, {
-          method: "POST",
-          body: new FormData(form),
-          headers: { Accept: "application/json" },
+        sendWithEmailJS(form, EMAILJS.homeTemplateId, {
+          name: fieldValue(form, "name"),
+          email: fieldValue(form, "email"),
+          phone: fieldValue(form, "phone"),
+          subject: fieldValue(form, "subject"),
+          title: fieldValue(form, "subject"), // the name EmailJS's own starter template uses
+          message: fieldValue(form, "message"),
         })
-          .then(function (res) {
-            return res.json().then(function (data) {
-              if (!res.ok || !data.ok) {
-                var serverErr = new Error(data.message);
-                serverErr.fromServer = true;
-                throw serverErr;
-              }
-              return data;
-            });
-          })
-          .then(function (data) {
-            setStatus(data.message, "success");
+          .then(function () {
+            setStatus(
+              "Thank you. Your enquiry has been sent. We will contact you soon.",
+              "success",
+            );
             form.reset();
             form.elements.started.value = String(Date.now());
           })
-          .catch(function (err) {
+          .catch(function () {
             setStatus(
-              err && err.fromServer && err.message
-                ? err.message
-                : "Sorry, your enquiry could not be sent. Please email info@cdbcontracting.ae directly.",
+              "Sorry, your enquiry could not be sent. Please email info@cdbcontracting.ae directly.",
               "error",
             );
           })
@@ -283,9 +321,6 @@
   /* ---------- Contact page form ---------- */
   var form = $("#enquiry");
   if (form && form.elements.service) {
-    var MAX_FILES = 5;
-    var MAX_BYTES = 10 * 1024 * 1024;
-    var FILE_TYPES = /\.(pdf|jpe?g|png|webp|heic|dwg|dxf)$/i;
     var FAILED =
       "Your message was not sent. Please try again, or WhatsApp us on +971 58 996 9219.";
     var fields = $$("input[id], select[id], textarea[id]", form);
@@ -305,23 +340,7 @@
       status.textContent = text;
       status.classList.toggle("is-error", Boolean(isError));
     };
-    var fileError = function (files) {
-      var total = files.reduce(function (sum, f) {
-        return sum + f.size;
-      }, 0);
-      if (files.length > MAX_FILES) return "Choose up to 5 files.";
-      if (
-        !files.every(function (f) {
-          return FILE_TYPES.test(f.name);
-        })
-      )
-        return "Use PDF, JPG, PNG, WebP, HEIC, DWG or DXF files.";
-      if (total > MAX_BYTES)
-        return "These files are over 10 MB in total. Send fewer here, or WhatsApp them to us.";
-      return "";
-    };
     var errorFor = function (el) {
-      if (el.type === "file") return fileError([].slice.call(el.files));
       if (el.required && !el.value.trim()) return el.dataset.required;
       if (!el.checkValidity())
         return "Enter a valid email address, like name@example.com.";
@@ -337,9 +356,8 @@
     };
 
     fields.forEach(function (el) {
-      el.addEventListener(el.type === "file" ? "change" : "input", function () {
-        if (el.type === "file" || el.getAttribute("aria-invalid") === "true")
-          check(el);
+      el.addEventListener("input", function () {
+        if (el.getAttribute("aria-invalid") === "true") check(el);
       });
     });
 
@@ -361,27 +379,24 @@
       submitBtn.disabled = true;
       submitBtn.textContent = "Sending…";
       setStatus("");
-      fetch(form.action, {
-        method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" },
+      sendWithEmailJS(form, EMAILJS.contactTemplateId, {
+        name: fieldValue(form, "name"),
+        phone: fieldValue(form, "phone"),
+        service: fieldValue(form, "service"),
+        location: fieldValue(form, "location"),
+        // Optional fields: the email shows "Not given" when they are empty.
+        email: fieldValue(form, "email") || "Not given",
+        message: fieldValue(form, "message") || "Not given",
+        reply_to: fieldValue(form, "email"),
       })
-        .then(function (res) {
-          return res.json().then(function (data) {
-            if (res.ok && data.ok) return;
-            var err = new Error(data.message);
-            err.fromServer = true;
-            throw err;
-          });
-        })
         .then(function () {
           form.hidden = true;
           var sent = $(".sent");
           sent.hidden = false;
           sent.focus();
         })
-        .catch(function (err) {
-          setStatus(err.fromServer && err.message ? err.message : FAILED, true);
+        .catch(function () {
+          setStatus(FAILED, true);
         })
         .then(function () {
           submitBtn.disabled = false;

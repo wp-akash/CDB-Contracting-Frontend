@@ -304,8 +304,8 @@
           </div>
           </div>
           <div>
-          <!-- Field names, limits and file types are checked again in send-mail.php: keep the two in step. -->
-          <form id="enquiry" class="enquiry" action="send-mail.php" method="post" enctype="multipart/form-data" aria-labelledby="enquiry-title" novalidate>
+          <!-- Sent through EmailJS by js/pages.js. A new field must also be added there and in tools/email-template-contact.html. -->
+          <form id="enquiry" class="enquiry" action="send-mail.php" method="post" aria-labelledby="enquiry-title" novalidate>
             <h2 id="enquiry-title" class="form-title">Send an enquiry</h2>
             <div class="hp-field" aria-hidden="true">
               <label>Website<input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
@@ -352,12 +352,9 @@
                 ><span class="field-label">About the job <small>(optional)</small></span
                 ><textarea id="f-message" name="message" rows="4" maxlength="2000"></textarea>
               </label>
-              <label class="field full"
-                ><span class="field-label">Drawings or photos <small>(optional)</small></span
-                ><input id="f-files" name="files[]" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.dwg,.dxf" aria-describedby="f-files-hint f-files-error" />
-                <span id="f-files-hint" class="field-hint">Up to 5 files, 10 MB in total. PDF, JPG, PNG, WebP, HEIC, DWG or DXF.</span>
-                <span id="f-files-error" class="field-error"></span>
-              </label>
+              <p class="field-hint full">
+                Have drawings or photos? <a href="https://wa.me/971589969219" target="_blank" rel="noopener">WhatsApp them to us on +971 58 996 9219</a>.
+              </p>
             </div>
             <button class="button" type="submit">Send Enquiry</button>
             <p class="form-status" role="status" aria-live="polite"></p>
